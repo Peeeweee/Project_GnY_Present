@@ -139,10 +139,6 @@ body,
   perspective: 1800px;
 }
 
-.deck-stage.is-fullbleed {
-  padding: 0;
-}
-
 .slide-frame {
   width: 100%;
   max-width: 1180px;
@@ -151,18 +147,6 @@ body,
   flex-direction: column;
   justify-content: center;
   transform-style: preserve-3d;
-}
-
-.slide-frame.is-fullbleed {
-  max-width: none;
-  width: 100%;
-  height: 100%;
-}
-
-.slide-frame.is-fullbleed .live-embed-shell {
-  border-radius: 0;
-  border: none;
-  box-shadow: none;
 }
 
 /* 3D Tilt Shell */
