@@ -644,32 +644,50 @@ export const SLIDES = [
       <div className="slide-grid-2 align-center">
         <div className="slide-col">
           <motion.span className="eyebrow" {...fadeUp(0.05)}>
-            ICE 415 · CLOUD COMPUTING
+            CONCLUSION · GRADO NI YANO
           </motion.span>
           <motion.h2 className="slide-h2 closing-h2" {...fadeUp(0.1)}>
-            Simple to use. <span className="text-crimson">Cloud-ready underneath.</span>
+            Built for USePians. <span className="text-crimson">Ready anywhere.</span>
           </motion.h2>
 
-          <div className="pillar-grid compact-pillars">
+          <motion.p className="closing-conclusion" {...fadeUp(0.16)}>
+            Grado ni Yano began with one goal: taking the stress and guesswork out of computing
+            your semester GWA and Dean&apos;s List standing. What started as a simple calculator is
+            now a real, live cloud system—accurate across all four USeP campuses, free to run, and
+            open from any phone or browser.
+          </motion.p>
+
+          <div className="closing-takeaways">
             {[
-              { icon: Layers, label: 'Containers' },
-              { icon: Server, label: 'Reverse Proxy' },
-              { icon: ShieldCheck, label: 'Isolation' },
-              { icon: Network, label: 'Tunneling' },
-              { icon: Globe, label: 'DNS & HTTPS' },
-              { icon: HardDrive, label: 'Persistence' },
-            ].map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <TiltCard3D key={item.label} className="pillar-chip" delay={0.16 + idx * 0.05} intensity={8}>
-                  <Icon size={15} className="text-crimson" />
-                  <span>{item.label}</span>
-                </TiltCard3D>
-              );
-            })}
+              {
+                title: 'For Every Campus',
+                desc: 'Obrero, Mintal, Tagum-Mabini & Malabog ready out of the box.',
+              },
+              {
+                title: 'Accurate & Saved',
+                desc: 'Applies official USeP rules and keeps your GWA history safe.',
+              },
+              {
+                title: 'Zero Monthly Cost',
+                desc: 'Self-hosted on a single laptop, reachable securely from anywhere.',
+              },
+            ].map((item, idx) => (
+              <motion.div
+                key={item.title}
+                className="takeaway-row"
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.22 + idx * 0.08 }}
+              >
+                <span className="takeaway-dot" />
+                <div>
+                  <strong>{item.title}</strong> — <span>{item.desc}</span>
+                </div>
+              </motion.div>
+            ))}
           </div>
 
-          <motion.div className="closing-links left-align" {...fadeUp(0.32)}>
+          <motion.div className="closing-links left-align" {...fadeUp(0.38)}>
             <a href={LIVE_SYSTEM_URL} target="_blank" rel="noreferrer" className="closing-link primary">
               <Globe size={15} />
               <span>{LIVE_SYSTEM_URL}</span>
@@ -685,7 +703,7 @@ export const SLIDES = [
             </a>
           </motion.div>
 
-          <motion.p className="closing-thanks" {...fadeUp(0.4)}>
+          <motion.p className="closing-thanks" {...fadeUp(0.44)}>
             Kent Paulo Delgado · John Renan Labay · Earl Josh Delgado
           </motion.p>
         </div>

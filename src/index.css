@@ -1906,7 +1906,43 @@ body,
 
 /* Closing 3D Student Stage */
 .closing-h2 {
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.85rem;
+}
+
+.closing-conclusion {
+  margin: 0 0 1.15rem 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #3f3d42;
+}
+
+.closing-takeaways {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.takeaway-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.takeaway-row strong {
+  color: var(--text);
+}
+
+.takeaway-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--crimson);
+  flex-shrink: 0;
+  transform: translateY(-1px);
 }
 
 .compact-pillars {
