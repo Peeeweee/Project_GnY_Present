@@ -22,7 +22,7 @@ import CodeWindow from '../components/CodeWindow';
 import AnimatedTerminal from '../components/AnimatedTerminal';
 import { LiveDemoFrame, LiveHealthMonitor, LIVE_SYSTEM_URL } from '../components/LiveDemoFrame';
 import { StudentStoryScene, ClosingStudent3D } from '../components/StudentStory3D';
-import GradoLogo from '../components/GradoLogo';
+import HeroTitle3D from '../components/HeroTitle3D';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -31,7 +31,19 @@ const fadeUp = (delay = 0) => ({
 });
 
 export const SLIDES = [
-  // 1. Title Slide
+  // 0. Black Curtain Intro Slide
+  {
+    id: 'black-curtain',
+    part: 'Standby',
+    speaker: 'Group 11',
+    duration: '0:00',
+    title: 'Black Intro Screen',
+    isBlackScreen: true,
+    script: '[Black screen standby before recording starts. Press Space or Next to reveal the 3D Grado ni Yano title slide.]',
+    render: () => <div className="black-curtain-stage" aria-label="Standby black screen" />,
+  },
+
+  // 1. 3D Animated Title Slide
   {
     id: 'title',
     part: 'Part 1 · Overview',
@@ -40,63 +52,7 @@ export const SLIDES = [
     title: 'Grado ni Yano',
     script:
       'Every semester, USeP students compute their General Weighted Average by hand. They multiply grades by units, add everything up, and hope they did not make a mistake. The result also decides whether they qualify for the Dean’s List. Our solution is Grado ni Yano—a web-based GWA calculator applying official USeP grading rules across all four campuses.',
-    render: () => (
-      <div className="slide-hero">
-        <motion.div
-          className="hero-ring-3d"
-          animate={{ rotateX: [62, 68, 62], rotateZ: [0, 360] }}
-          transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-          aria-hidden="true"
-        />
-        <motion.div
-          className="hero-logo-3d"
-          initial={{ opacity: 0, scale: 0.8, rotateY: -20 }}
-          animate={{ opacity: 1, scale: 1, rotateY: 0, y: [0, -6, 0] }}
-          transition={{
-            opacity: { duration: 0.5 },
-            scale: { duration: 0.5 },
-            y: { duration: 3.6, repeat: Infinity, ease: 'easeInOut' },
-          }}
-        >
-          <GradoLogo />
-        </motion.div>
-
-        <motion.div className="hero-pill" {...fadeUp(0.08)}>
-          <span>ICE 415 · Cloud Computing · Final Project</span>
-        </motion.div>
-
-        <motion.h1 className="hero-title" {...fadeUp(0.12)}>
-          Grado ni <span className="text-crimson">Yano.</span>
-        </motion.h1>
-
-        <motion.p className="hero-subtitle" {...fadeUp(0.2)}>
-          A simple, self-hosted cloud GWA calculator built for every student across all four USeP campuses.
-        </motion.p>
-
-        <motion.div className="campus-row" {...fadeUp(0.28)}>
-          {['Obrero', 'Mintal', 'Tagum-Mabini', 'Malabog'].map((c) => (
-            <span key={c} className="campus-chip">
-              {c}
-            </span>
-          ))}
-        </motion.div>
-
-        <div className="speaker-strip">
-          <TiltCard3D className="speaker-card" delay={0.34}>
-            <span className="sp-part">01 · Overview</span>
-            <strong>John Renan Labay</strong>
-          </TiltCard3D>
-          <TiltCard3D className="speaker-card" delay={0.4}>
-            <span className="sp-part">02 · Home Server</span>
-            <strong>Kent Paulo Delgado</strong>
-          </TiltCard3D>
-          <TiltCard3D className="speaker-card" delay={0.46}>
-            <span className="sp-part">03 · Live Demo</span>
-            <strong>Earl Josh Delgado</strong>
-          </TiltCard3D>
-        </div>
-      </div>
-    ),
+    render: () => <HeroTitle3D />,
   },
 
   // 2. Problem & Solution

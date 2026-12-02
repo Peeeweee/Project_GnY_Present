@@ -161,38 +161,44 @@ export default function App() {
   }, [next, prev, toggleFullscreen]);
 
   const progress = ((index + 1) / total) * 100;
+  const isBlack = Boolean(current.isBlackScreen);
 
   return (
-    <div className="deck-shell">
+    <div
+      className={`deck-shell ${isBlack ? 'is-black-screen' : ''}`}
+      onClick={isBlack ? next : undefined}
+    >
       {/* Minimalist Swiss 3D Atmosphere */}
-      <div className="bg-mist" aria-hidden="true" />
-      <div className="bg-swiss-grid" aria-hidden="true" />
+      {!isBlack && <div className="bg-mist" aria-hidden="true" />}
+      {!isBlack && <div className="bg-swiss-grid" aria-hidden="true" />}
 
       {/* Redesigned Floating Minimalist Header */}
-      <header className="deck-topbar">
-        <div className="topbar-inner">
-          <div className="topbar-left">
-            <GradoLogo className="topbar-logo" />
-            <div className="topbar-brand-text">
-              <span className="brand-name">
-                Grado ni <span className="text-crimson">Yano</span>
-              </span>
-              <span className="part-tag">{current.part}</span>
+      {!isBlack && (
+        <header className="deck-topbar">
+          <div className="topbar-inner">
+            <div className="topbar-left">
+              <GradoLogo className="topbar-logo" />
+              <div className="topbar-brand-text">
+                <span className="brand-name">
+                  Grado ni <span className="text-crimson">Yano</span>
+                </span>
+                <span className="part-tag">{current.part}</span>
+              </div>
             </div>
-          </div>
 
-          <div className="topbar-right">
-            <div className="topbar-capsule">
-              <span className="live-pulse-dot" />
-              <span className="speaker-label">{current.speaker}</span>
-              <span className="capsule-div" />
-              <span className="slide-counter">
-                {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-              </span>
+            <div className="topbar-right">
+              <div className="topbar-capsule">
+                <span className="live-pulse-dot" />
+                <span className="speaker-label">{current.speaker}</span>
+                <span className="capsule-div" />
+                <span className="slide-counter">
+                  {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
+      )}
 
       {/* Main 3D Perspective Stage */}
       <main className="deck-stage">
@@ -233,8 +239,9 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Redesigned Floating Glass Dock Footer */}
-      <footer className="deck-footer">
+      {/* Redesigned Floating Glass Dock Footer (hidden on black curtain) */}
+      {!isBlack && (
+        <footer className="deck-footer">
         <div className="dock-shell">
           <div className="dock-progress">
             <motion.div
@@ -306,6 +313,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      )}
 
       {/* Slide Overview Modal (O) */}
       <AnimatePresence>
