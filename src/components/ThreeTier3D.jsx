@@ -3,73 +3,72 @@ import { motion } from 'framer-motion';
 import { Layers, Server, Database, Shield, Globe, HardDrive } from 'lucide-react';
 
 /**
- * Interactive 3D Perspective Stacked Architecture Diagram.
- * Supports two modes: 'three-tier' (Slide 3) and 'docker-stack' (Slide 6).
+ * Interactive 3D Isometric Stacked Architecture Diagram (Minimalist White & Crimson).
  */
 export default function ThreeTier3D({ mode = 'three-tier' }) {
-  const [tilt, setTilt] = useState({ x: 14, y: -16 });
+  const [tilt, setTilt] = useState({ x: 16, y: -16 });
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: 14 - py * 14, y: -16 + px * 18 });
+    setTilt({ x: 16 - py * 16, y: -16 + px * 20 });
   };
 
-  const resetTilt = () => setTilt({ x: 14, y: -16 });
+  const resetTilt = () => setTilt({ x: 16, y: -16 });
 
   const layers =
     mode === 'three-tier'
       ? [
           {
-            badge: 'TIER 01 · CLIENT',
-            title: 'React 19 + Vite 7 Frontend',
-            desc: 'USeP grading rules, Dean’s List check, 4-campus UI in browser',
+            badge: '01 · WHAT STUDENTS SEE',
+            title: 'Web Interface (React)',
+            desc: 'Clean USeP grade calculator right in the browser',
             accent: 'crimson',
             icon: Layers,
-            port: 'Browser / HTTPS',
+            port: 'Frontend',
           },
           {
-            badge: 'TIER 02 · API',
-            title: 'Node.js 22 + Express REST API',
-            desc: '/api/health · /api/colleges · /api/programs · /api/records',
-            accent: 'amber',
+            badge: '02 · THE BRAIN',
+            title: 'Application API (Node.js)',
+            desc: 'Connects the browser to curricula & saved records',
+            accent: 'rose',
             icon: Server,
-            port: 'Port 4000 (Internal)',
+            port: 'Backend',
           },
           {
-            badge: 'TIER 03 · STORAGE',
-            title: 'PostgreSQL 16 Database',
-            desc: '11 units · 71 programs · 1,475 subjects · Saved GWA records',
-            accent: 'emerald',
+            badge: '03 · THE MEMORY',
+            title: 'Cloud Database (PostgreSQL)',
+            desc: 'Stores 4 campuses, 71 programs, 1,475 subjects & GWA history',
+            accent: 'ink',
             icon: Database,
-            port: 'Port 5432 (Private)',
+            port: 'Database',
           },
         ]
       : [
           {
-            badge: 'PUBLIC ENTRYPOINT',
-            title: 'grado-proxy (Nginx 1.27)',
-            desc: 'Only container exposed on :8080 — routes / and /api/*',
+            badge: 'FRONT DOOR',
+            title: 'Nginx Reverse Proxy',
+            desc: 'The only public gatekeeper — directs web & API traffic',
             accent: 'crimson',
             icon: Globe,
-            port: 'Host :8080',
+            port: 'Public :8080',
           },
           {
-            badge: 'grado-internal · UI + API',
-            title: 'grado-frontend & grado-backend',
-            desc: 'React static bundle (:80) + Express API (:4000 HEALTHCHECK)',
-            accent: 'amber',
+            badge: 'PRIVATE APP LAYER',
+            title: 'Frontend & Backend Containers',
+            desc: 'Isolated inside grado-internal with live health checks',
+            accent: 'rose',
             icon: Shield,
-            port: 'Isolated Bridge',
+            port: 'Private Network',
           },
           {
-            badge: 'grado-internal · PERSISTENT',
-            title: 'grado-db (PostgreSQL 16) + pgdata',
-            desc: 'Named Docker volume survives container restarts & rebuilds',
-            accent: 'emerald',
+            badge: 'SAFE STORAGE',
+            title: 'PostgreSQL + pgdata Volume',
+            desc: 'Locked from the internet — data survives restarts',
+            accent: 'ink',
             icon: HardDrive,
-            port: 'Volume: pgdata',
+            port: 'Persistent',
           },
         ];
 
@@ -82,7 +81,7 @@ export default function ThreeTier3D({ mode = 'three-tier' }) {
       <motion.div
         className="stage-3d-stack"
         animate={{ rotateX: tilt.x, rotateY: tilt.y }}
-        transition={{ type: 'spring', stiffness: 140, damping: 18 }}
+        transition={{ type: 'spring', stiffness: 130, damping: 18 }}
       >
         {layers.map((layer, idx) => {
           const Icon = layer.icon;
@@ -90,10 +89,10 @@ export default function ThreeTier3D({ mode = 'three-tier' }) {
             <motion.div
               key={layer.title}
               className={`tier-3d-card accent-${layer.accent}`}
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: idx * 0.14 }}
-              whileHover={{ translateZ: 24, scale: 1.02 }}
+              initial={{ opacity: 0, y: 34, rotateX: 14 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              transition={{ duration: 0.5, delay: idx * 0.14, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ translateZ: 28, scale: 1.02 }}
             >
               <div className="tier-3d-top">
                 <span className="tier-3d-badge">
@@ -113,7 +112,7 @@ export default function ThreeTier3D({ mode = 'three-tier' }) {
           );
         })}
       </motion.div>
-      <div className="stage-3d-hint">Move cursor to inspect 3D architecture stack</div>
+      <div className="stage-3d-hint">Move cursor to tilt 3D layers</div>
     </div>
   );
 }

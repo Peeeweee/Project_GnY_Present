@@ -17,6 +17,7 @@ import {
   Layers,
 } from 'lucide-react';
 import ThreeTier3D from '../components/ThreeTier3D';
+import TiltCard3D from '../components/TiltCard3D';
 import CodeWindow from '../components/CodeWindow';
 import AnimatedTerminal from '../components/AnimatedTerminal';
 import { LiveDemoFrame, LiveHealthMonitor, LIVE_SYSTEM_URL } from '../components/LiveDemoFrame';
@@ -24,14 +25,14 @@ import { LiveDemoFrame, LiveHealthMonitor, LIVE_SYSTEM_URL } from '../components
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
 export const SLIDES = [
   // 1. Title Slide
   {
     id: 'title',
-    part: 'PART 1 · OVERVIEW & ARCHITECTURE',
+    part: 'Part 1 · Overview',
     speaker: 'Renan',
     duration: '0:00',
     title: 'Grado ni Yano',
@@ -39,42 +40,46 @@ export const SLIDES = [
       'Every semester, USeP students compute their General Weighted Average by hand. They multiply grades by units, add everything up, and hope they did not make a mistake. The result also decides whether they qualify for the Dean’s List. Our solution is Grado ni Yano—a web-based GWA calculator applying official USeP grading rules across all four campuses.',
     render: () => (
       <div className="slide-hero">
-        <motion.div className="hero-orb" animate={{ rotate: 360 }} transition={{ duration: 26, repeat: Infinity, ease: 'linear' }} />
+        <motion.div
+          className="hero-ring-3d"
+          animate={{ rotateX: [62, 68, 62], rotateZ: [0, 360] }}
+          transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+          aria-hidden="true"
+        />
         <motion.div className="hero-pill" {...fadeUp(0.05)}>
-          <Layers size={14} />
-          <span>ICE 415 · CLOUD COMPUTING · FINAL DEPLOYMENT</span>
+          <span>ICE 415 · Cloud Computing · Final Project</span>
         </motion.div>
 
         <motion.h1 className="hero-title" {...fadeUp(0.12)}>
-          Grado ni <span className="text-crimson">Yano</span>
+          Grado ni <span className="text-crimson">Yano.</span>
         </motion.h1>
 
         <motion.p className="hero-subtitle" {...fadeUp(0.2)}>
-          A Self-Hosted, Three-Tier Cloud General Weighted Average (GWA) Calculator for the University of Southeastern Philippines.
+          A simple, self-hosted cloud GWA calculator built for every student across all four USeP campuses.
         </motion.p>
 
         <motion.div className="campus-row" {...fadeUp(0.28)}>
-          {['Obrero Campus', 'Mintal Campus', 'Tagum-Mabini', 'Malabog Campus'].map((c) => (
+          {['Obrero', 'Mintal', 'Tagum-Mabini', 'Malabog'].map((c) => (
             <span key={c} className="campus-chip">
               {c}
             </span>
           ))}
         </motion.div>
 
-        <motion.div className="speaker-strip" {...fadeUp(0.36)}>
-          <div className="speaker-card">
-            <span className="sp-part">Part 1 · Architecture</span>
+        <div className="speaker-strip">
+          <TiltCard3D className="speaker-card" delay={0.34}>
+            <span className="sp-part">01 · Overview</span>
             <strong>John Renan Labay</strong>
-          </div>
-          <div className="speaker-card">
-            <span className="sp-part">Part 2 · Home Server &amp; Network</span>
+          </TiltCard3D>
+          <TiltCard3D className="speaker-card" delay={0.4}>
+            <span className="sp-part">02 · Home Server</span>
             <strong>Kent Paulo Delgado</strong>
-          </div>
-          <div className="speaker-card">
-            <span className="sp-part">Part 3 · Live Cloud Demo</span>
+          </TiltCard3D>
+          <TiltCard3D className="speaker-card" delay={0.46}>
+            <span className="sp-part">03 · Live Demo</span>
             <strong>Earl Josh Delgado</strong>
-          </div>
-        </motion.div>
+          </TiltCard3D>
+        </div>
       </div>
     ),
   },
@@ -82,57 +87,51 @@ export const SLIDES = [
   // 2. Problem & Solution
   {
     id: 'problem-solution',
-    part: 'PART 1 · OVERVIEW & ARCHITECTURE',
+    part: 'Part 1 · Overview',
     speaker: 'Renan',
     duration: '0:30',
     title: 'Why Grado ni Yano?',
     script:
       'Every semester, USeP students compute their General Weighted Average by hand. They multiply grades by units, add everything up, and hope they did not make a mistake. Our solution applies the official USeP grading rules, checks Dean’s List eligibility, and covers all four campuses: Obrero, Mintal, Tagum-Mabini, and Malabog.',
     render: () => (
-      <div className="slide-grid-2">
+      <div className="slide-grid-2 align-center">
         <div className="slide-col">
           <motion.span className="eyebrow" {...fadeUp(0.05)}>
-            THE PROBLEM &amp; SOLUTION
+            01 — THE PROBLEM
           </motion.span>
           <motion.h2 className="slide-h2" {...fadeUp(0.1)}>
-            Eliminating manual GWA errors across all four USeP campuses
+            No more manual <span className="text-crimson">GWA guesswork.</span>
           </motion.h2>
-          <motion.div className="compare-cards" {...fadeUp(0.18)}>
-            <div className="info-card muted">
-              <div className="info-card-label">Before · Manual Spreadsheets</div>
+          <div className="compare-cards">
+            <TiltCard3D className="info-card" delay={0.18}>
+              <div className="info-card-label">Before · By Hand</div>
               <p>
-                Students multiply grades by units by hand, risking wrong unit counts, missed
-                prerequisite impacts, and inaccurate Dean&apos;s List checks.
+                Students multiply grades by units manually—one small slip can miscalculate their
+                Dean&apos;s List standing.
               </p>
-            </div>
-            <div className="info-card crimson-border">
-              <div className="info-card-label crimson">After · Grado ni Yano Cloud</div>
+            </TiltCard3D>
+            <TiltCard3D className="info-card crimson-card" delay={0.26}>
+              <div className="info-card-label crimson">Now · Grado ni Yano</div>
               <p>
-                Official USeP grading rules, irregular drop (AW/DRP) checks, automatic Dean&apos;s
-                List evaluation, and persistent PostgreSQL cloud history.
+                Official USeP grading rules, instant Dean&apos;s List checks, and cloud-saved
+                records across every campus.
               </p>
-            </div>
-          </motion.div>
+            </TiltCard3D>
+          </div>
         </div>
 
         <div className="stat-grid-2x2">
           {[
-            { num: '4', label: 'USeP Campuses', sub: 'Obrero · Mintal · Tagum · Malabog' },
-            { num: '11', label: 'Academic Units', sub: 'Pre-seeded colleges & schools' },
-            { num: '71', label: 'Degree Programs', sub: 'Full prospectus support' },
-            { num: '1,475', label: 'Audited Subjects', sub: 'Verified official unit weights' },
+            { num: '4', label: 'Campuses', sub: 'Obrero, Mintal, Tagum & Malabog' },
+            { num: '11', label: 'Colleges', sub: 'Academic units ready to pick' },
+            { num: '71', label: 'Programs', sub: 'Official degree offerings' },
+            { num: '1,475', label: 'Subjects', sub: 'Verified USeP unit counts' },
           ].map((item, idx) => (
-            <motion.div
-              key={item.label}
-              className="stat-tile"
-              initial={{ opacity: 0, scale: 0.92, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.14 + idx * 0.08 }}
-            >
+            <TiltCard3D key={item.label} className="stat-tile" delay={0.16 + idx * 0.08}>
               <div className="stat-num">{item.num}</div>
               <div className="stat-label">{item.label}</div>
               <div className="stat-sub">{item.sub}</div>
-            </motion.div>
+            </TiltCard3D>
           ))}
         </div>
       </div>
@@ -142,38 +141,38 @@ export const SLIDES = [
   // 3. 3D Three-Tier Architecture
   {
     id: 'architecture',
-    part: 'PART 1 · OVERVIEW & ARCHITECTURE',
+    part: 'Part 1 · Architecture',
     speaker: 'Renan',
     duration: '1:05',
-    title: 'Three-Tier Cloud Architecture',
+    title: 'Three-Tier Cloud System',
     script:
       'The first version only had a frontend. It could calculate, but it could not save anything. For this course, we upgraded it into a full three-tier cloud system: Tier 1 React 19 & Vite 7 frontend, Tier 2 Node.js & Express REST API, and Tier 3 PostgreSQL 16 database.',
     render: () => (
       <div className="slide-grid-2 align-center">
         <div className="slide-col">
           <motion.span className="eyebrow" {...fadeUp(0.05)}>
-            SYSTEM ARCHITECTURE
+            02 — HOW IT WORKS
           </motion.span>
           <motion.h2 className="slide-h2" {...fadeUp(0.1)}>
-            Upgraded from static SPA to a full <span className="text-crimson">3-Tier Cloud Stack</span>
+            Built in <span className="text-crimson">three clean layers.</span>
           </motion.h2>
           <motion.div className="evolution-bar" {...fadeUp(0.18)}>
-            <span className="evo-pill old">v1 · Frontend-Only (localStorage)</span>
-            <ArrowRight size={16} className="evo-arrow" />
-            <span className="evo-pill new">v2 · Full 3-Tier Cloud System</span>
+            <span className="evo-pill old">v1 · Calculator Only</span>
+            <ArrowRight size={15} className="evo-arrow" />
+            <span className="evo-pill new">v2 · Full Cloud System</span>
           </motion.div>
           <motion.ul className="feature-list" {...fadeUp(0.24)}>
             <li>
-              <strong>Tier 1 (Frontend):</strong> React 19 + Vite 7 executes USeP grading logic
-              directly in the browser.
+              <strong>Web App:</strong> Fast React 19 interface that applies USeP rules right in the
+              browser.
             </li>
             <li>
-              <strong>Tier 2 (Backend):</strong> Node.js 22 + Express REST API serves curricula,
-              health metrics, and GWA CRUD.
+              <strong>API Server:</strong> Node.js &amp; Express service that delivers curricula and
+              saves records.
             </li>
             <li>
-              <strong>Tier 3 (Database):</strong> PostgreSQL 16 stores 11 units, 71 programs, 1,475
-              subjects, and every saved student record.
+              <strong>Database:</strong> PostgreSQL 16 keeping all 4 campuses and every student
+              record safe.
             </li>
           </motion.ul>
         </div>
@@ -186,58 +185,46 @@ export const SLIDES = [
   // 4. Repository & database/init.sql
   {
     id: 'repo-schema',
-    part: 'PART 1 · OVERVIEW & ARCHITECTURE',
+    part: 'Part 1 · Architecture',
     speaker: 'Renan',
     duration: '1:45',
-    title: 'Repository & Database Schema',
+    title: 'Project Structure & Data',
     script:
       'In our repository, the src folder is the frontend, and the backend folder is the API. Opening database/init.sql, this file defines the database tables: colleges, programs, semesters, subjects, and saved records.',
     render: () => (
       <div className="slide-grid-code">
-        <motion.div className="vscode-tree" {...fadeUp(0.08)}>
-          <div className="tree-head">EXPLORER · PROJECT_USEP_GRADO</div>
-          <div className="tree-item folder">
-            <Folder size={14} /> <span>src/</span> <em>React 19 Frontend</em>
-          </div>
-          <div className="tree-item indent">
-            <FileCode2 size={13} /> <span>App.jsx · GradesTable.jsx</span>
-          </div>
-          <div className="tree-item folder">
-            <Folder size={14} /> <span>backend/</span> <em>Express REST API</em>
-          </div>
-          <div className="tree-item indent">
-            <FileCode2 size={13} /> <span>src/server.js · db.js · seed.js</span>
-          </div>
-          <div className="tree-item folder active">
-            <Folder size={14} /> <span>database/</span>
-          </div>
-          <div className="tree-item indent active-file">
-            <Database size={13} /> <span>init.sql</span>
-          </div>
-          <div className="tree-item folder">
-            <Folder size={14} /> <span>infra/</span> <em>Nginx &amp; Tailscale</em>
+        <TiltCard3D className="vscode-tree" delay={0.08} intensity={6}>
+          <div className="tree-head">PROJECT FOLDERS</div>
+          <div className="tree-item">
+            <Folder size={14} className="text-crimson" /> <span>src/</span> <em>Web App</em>
           </div>
           <div className="tree-item">
-            <FileCode2 size={13} /> <span>docker-compose.yml</span>
+            <Folder size={14} className="text-crimson" /> <span>backend/</span> <em>API</em>
           </div>
-        </motion.div>
+          <div className="tree-item active-file">
+            <Database size={14} /> <span>database/init.sql</span>
+          </div>
+          <div className="tree-item">
+            <Folder size={14} /> <span>infra/</span> <em>Proxy &amp; Tunnel</em>
+          </div>
+          <div className="tree-item">
+            <FileCode2 size={14} /> <span>docker-compose.yml</span>
+          </div>
+        </TiltCard3D>
 
         <CodeWindow
           filename="database/init.sql"
           language="SQL"
-          highlightLines={[1, 6, 12, 18, 24]}
+          highlightLines={[1, 5, 9, 13, 18]}
           lines={[
             'CREATE TABLE IF NOT EXISTS colleges (',
-            '  id SERIAL PRIMARY KEY, code VARCHAR(32), name TEXT UNIQUE, campus TEXT',
+            '  id SERIAL PRIMARY KEY, code VARCHAR(32), name TEXT, campus TEXT',
             ');',
             '',
-            '-- 71 degree programs linked to their academic unit',
             'CREATE TABLE IF NOT EXISTS programs (',
-            '  id SERIAL PRIMARY KEY, college_id INT REFERENCES colleges(id),',
-            '  name TEXT NOT NULL, curriculum_status VARCHAR(32)',
+            '  id SERIAL PRIMARY KEY, college_id INT REFERENCES colleges(id), name TEXT',
             ');',
             '',
-            '-- Semesters and 1,475 official USeP subjects',
             'CREATE TABLE IF NOT EXISTS terms (',
             '  id SERIAL PRIMARY KEY, program_id INT REFERENCES programs(id), name TEXT',
             ');',
@@ -247,7 +234,6 @@ export const SLIDES = [
             '  code VARCHAR(64), title TEXT, units NUMERIC(4,2)',
             ');',
             '',
-            '-- Saved GWA history persisted in pgdata volume',
             'CREATE TABLE IF NOT EXISTS gwa_records (',
             '  id SERIAL PRIMARY KEY, student_name TEXT, program_name TEXT,',
             '  term_name TEXT, gwa NUMERIC(6,4), honor_status TEXT',
@@ -261,63 +247,52 @@ export const SLIDES = [
   // 5. Auto-Seeding Backend Startup
   {
     id: 'backend-startup',
-    part: 'PART 1 · OVERVIEW & ARCHITECTURE',
+    part: 'Part 1 · Architecture',
     speaker: 'Renan',
     duration: '2:10',
-    title: 'Zero-Touch Auto-Seeding',
+    title: 'Zero-Setup Auto-Start',
     script:
       'When the backend starts, it first waits until the database is ready. Then it prepares the tables, and if the database is empty, it loads the data for all four campuses automatically. Anyone can deploy the system from scratch without manual setup. Now Paulo will explain where all of this runs.',
     render: () => (
       <div className="slide-grid-2 align-center">
         <div className="slide-col">
           <motion.span className="eyebrow" {...fadeUp(0.05)}>
-            SELF-PROVISIONING API
+            03 — AUTOMATIC SETUP
           </motion.span>
           <motion.h2 className="slide-h2" {...fadeUp(0.1)}>
-            Automated cold-start bootstrap in <span className="text-crimson">server.js</span>
+            Ready from scratch in <span className="text-crimson">four steps.</span>
           </motion.h2>
           <div className="pipeline-steps">
             {[
-              { step: '01', name: 'waitForDatabase()', desc: 'Retries PostgreSQL connection until pg_isready passes.' },
-              { step: '02', name: 'initSchema()', desc: 'Executes database/init.sql idempotently on boot.' },
-              { step: '03', name: 'seedDatabase()', desc: 'Detects empty tables and seeds all 4 USeP campuses automatically.' },
-              { step: '04', name: 'app.listen(4000)', desc: 'Marks container healthy and opens REST endpoints.' },
+              { step: '01', name: 'Wait for Database', desc: 'Confirms PostgreSQL is awake and ready.' },
+              { step: '02', name: 'Prepare Tables', desc: 'Creates all required tables automatically.' },
+              { step: '03', name: 'Load 4 Campuses', desc: 'Seeds 71 programs & 1,475 subjects if empty.' },
+              { step: '04', name: 'Go Live', desc: 'Opens the API with zero manual configuration.' },
             ].map((item, idx) => (
-              <motion.div
-                key={item.step}
-                className="pipe-step"
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.14 + idx * 0.1 }}
-              >
+              <TiltCard3D key={item.step} className="pipe-step" delay={0.14 + idx * 0.08} intensity={6}>
                 <span className="pipe-num">{item.step}</span>
                 <div>
-                  <code>{item.name}</code>
+                  <strong>{item.name}</strong>
                   <p>{item.desc}</p>
                 </div>
-              </motion.div>
+              </TiltCard3D>
             ))}
           </div>
         </div>
 
         <CodeWindow
           filename="backend/src/server.js"
-          language="JavaScript"
-          highlightLines={[3, 4, 5, 8]}
+          language="JS"
+          highlightLines={[2, 3, 4, 6]}
           lines={[
             'async function startServer() {',
-            '  try {',
-            '    await waitForDatabase();',
-            '    await initSchema();',
-            '    await seedDatabase(); // Auto-loads all 4 campuses',
+            '  await waitForDatabase();',
+            '  await initSchema();',
+            '  await seedDatabase(); // Loads all 4 campuses',
             '',
-            '    app.listen(PORT, "0.0.0.0", () => {',
-            '      console.log(`Grado API listening on :${PORT}`);',
-            '    });',
-            '  } catch (err) {',
-            '    console.error("Startup failed:", err);',
-            '    process.exit(1);',
-            '  }',
+            '  app.listen(PORT, "0.0.0.0", () => {',
+            '    console.log(`Grado API ready on :${PORT}`);',
+            '  });',
             '}',
             '',
             'startServer();',
@@ -330,10 +305,10 @@ export const SLIDES = [
   // 6. Home Server & Docker Compose (Part 2 - Paulo)
   {
     id: 'docker-compose',
-    part: 'PART 2 · HOME SERVER & NETWORKING',
+    part: 'Part 2 · Home Server',
     speaker: 'Paulo',
     duration: '2:30',
-    title: 'Home Server & Docker Compose',
+    title: 'Our Laptop as a Cloud Server',
     script:
       'Instead of renting a cloud provider, we turned our own laptop into a home server. Everything runs in Docker containers managed from a single docker-compose.yml file: grado-db with pgdata volume, grado-backend with health checks, grado-frontend, and grado-proxy. Only Nginx is exposed to the outside.',
     render: () => (
@@ -343,7 +318,7 @@ export const SLIDES = [
         <CodeWindow
           filename="docker-compose.yml"
           language="YAML"
-          highlightLines={[4, 7, 13, 18, 22]}
+          highlightLines={[4, 7, 13, 17]}
           lines={[
             'services:',
             '  db:',
@@ -351,7 +326,6 @@ export const SLIDES = [
             '    volumes: ["pgdata:/var/lib/postgresql/data"]',
             '    networks: [grado-internal]',
             '  backend:',
-            '    build: { context: ., dockerfile: backend/Dockerfile }',
             '    depends_on: { db: { condition: service_healthy } }',
             '    networks: [grado-internal]',
             '  frontend:',
@@ -359,12 +333,10 @@ export const SLIDES = [
             '    networks: [grado-internal]',
             '  proxy:',
             '    image: nginx:1.27-alpine',
-            '    ports: ["8080:80"] # Sole host entrypoint',
+            '    ports: ["8080:80"]  # Single public entry',
             '    networks: [grado-internal]',
             'networks:',
             '  grado-internal: { driver: bridge }',
-            'volumes:',
-            '  pgdata:',
           ]}
         />
       </div>
@@ -374,44 +346,44 @@ export const SLIDES = [
   // 7. Nginx Reverse Proxy
   {
     id: 'nginx-proxy',
-    part: 'PART 2 · HOME SERVER & NETWORKING',
+    part: 'Part 2 · Networking',
     speaker: 'Paulo',
     duration: '3:15',
-    title: 'Nginx Reverse Proxy & Isolation',
+    title: 'One Address, Protected Core',
     script:
       'Nginx acts as a reverse proxy, the single entry point of the system. Normal page requests go to the React frontend. Any request that starts with /api goes to the Express backend. Users only ever see one address, and nobody on the internet can talk to PostgreSQL directly.',
     render: () => (
       <div className="slide-grid-2 align-center">
         <div className="slide-col">
           <motion.span className="eyebrow" {...fadeUp(0.05)}>
-            SINGLE ENTRYPOINT ROUTING
+            04 — TRAFFIC ROUTING
           </motion.span>
           <motion.h2 className="slide-h2" {...fadeUp(0.1)}>
-            One public address, <span className="text-crimson">zero exposed internals</span>
+            One front door, <span className="text-crimson">private internals.</span>
           </motion.h2>
 
           <div className="route-diagram">
-            <div className="route-node client">
-              <Globe size={16} />
+            <TiltCard3D className="route-node" delay={0.14} intensity={6}>
+              <Globe size={17} className="text-crimson" />
               <div>
-                <strong>HTTPS Request</strong>
+                <strong>Public Web Address</strong>
                 <span>laptop-4guejiuv.tail2bfb41.ts.net</span>
               </div>
-            </div>
+            </TiltCard3D>
             <div className="route-branches">
-              <motion.div className="route-branch" {...fadeUp(0.2)}>
+              <motion.div className="route-branch" {...fadeUp(0.22)}>
                 <span className="route-path">/</span>
                 <ArrowRight size={14} />
-                <span className="route-target">grado-frontend:80 (React SPA)</span>
+                <span>Opens the Web App</span>
               </motion.div>
-              <motion.div className="route-branch api" {...fadeUp(0.28)}>
+              <motion.div className="route-branch" {...fadeUp(0.28)}>
                 <span className="route-path">/api/*</span>
                 <ArrowRight size={14} />
-                <span className="route-target">grado-backend:4000 (Express)</span>
+                <span>Talks to the Backend API</span>
               </motion.div>
-              <motion.div className="route-branch locked" {...fadeUp(0.36)}>
-                <Lock size={13} />
-                <span className="route-target">grado-db:5432 · Private to grado-internal</span>
+              <motion.div className="route-branch locked" {...fadeUp(0.34)}>
+                <Lock size={14} />
+                <span>Database stays hidden inside grado-internal</span>
               </motion.div>
             </div>
           </div>
@@ -420,23 +392,19 @@ export const SLIDES = [
         <CodeWindow
           filename="infra/nginx/default.conf"
           language="NGINX"
-          highlightLines={[6, 7, 13, 14]}
+          highlightLines={[5, 6, 10, 11]}
           lines={[
             'server {',
             '  listen 80;',
-            '  gzip on;',
             '',
-            '  # Backend REST API',
+            '  # API Requests -> Backend',
             '  location /api/ {',
             '    proxy_pass http://backend:4000/api/;',
-            '    proxy_set_header Host $host;',
-            '    proxy_set_header X-Forwarded-Proto $scheme;',
             '  }',
             '',
-            '  # Frontend React SPA',
+            '  # Web Pages -> Frontend',
             '  location / {',
             '    proxy_pass http://frontend:80;',
-            '    proxy_set_header Host $host;',
             '  }',
             '}',
           ]}
@@ -448,25 +416,27 @@ export const SLIDES = [
   // 8. Terminal: docker compose ps
   {
     id: 'terminal-docker-ps',
-    part: 'PART 2 · HOME SERVER & NETWORKING',
+    part: 'Part 2 · Home Server',
     speaker: 'Paulo',
     duration: '3:50',
-    title: 'Verifying Container Health',
+    title: 'Checking Container Health',
     script:
       'Running docker compose ps in the terminal confirms that all four containers are running, and that both the PostgreSQL database and Express backend are marked healthy.',
     render: () => (
       <div className="slide-single-wide">
         <div className="slide-header-inline">
           <div>
-            <span className="eyebrow">CONTAINER TELEMETRY</span>
-            <h2 className="slide-h2">All four services up &amp; health-checked</h2>
+            <span className="eyebrow">05 — HEALTH CHECK</span>
+            <h2 className="slide-h2">
+              All four services <span className="text-crimson">running &amp; healthy.</span>
+            </h2>
           </div>
           <div className="badge-pair">
             <span className="status-chip ok">
-              <CheckCircle2 size={13} /> grado-db: healthy
+              <CheckCircle2 size={13} /> Database Healthy
             </span>
             <span className="status-chip ok">
-              <CheckCircle2 size={13} /> grado-backend: healthy
+              <CheckCircle2 size={13} /> API Healthy
             </span>
           </div>
         </div>
@@ -477,26 +447,11 @@ export const SLIDES = [
               prompt: 'PS C:\\Project_USeP_Grado>',
               command: 'docker compose ps',
               output: [
-                {
-                  text: 'NAME             IMAGE                         SERVICE    STATUS                 PORTS',
-                  tone: 'dim',
-                },
-                {
-                  text: 'grado-backend    project_usep_grado-backend    backend    Up 38 minutes (healthy) 4000/tcp',
-                  tone: 'success',
-                },
-                {
-                  text: 'grado-db         postgres:16-alpine            db         Up 38 minutes (healthy) 5432/tcp',
-                  tone: 'success',
-                },
-                {
-                  text: 'grado-frontend   project_usep_grado-frontend   frontend   Up 38 minutes           80/tcp',
-                  tone: 'info',
-                },
-                {
-                  text: 'grado-proxy      nginx:1.27-alpine             proxy      Up 38 minutes           0.0.0.0:8080->80/tcp',
-                  tone: 'accent',
-                },
+                { text: 'NAME             SERVICE    STATUS                  PORTS', tone: 'dim' },
+                { text: 'grado-db         db         Up 38 minutes (healthy) 5432/tcp', tone: 'success' },
+                { text: 'grado-backend    backend    Up 38 minutes (healthy) 4000/tcp', tone: 'success' },
+                { text: 'grado-frontend   frontend   Up 38 minutes           80/tcp', tone: 'info' },
+                { text: 'grado-proxy      proxy      Up 38 minutes           0.0.0.0:8080->80/tcp', tone: 'accent' },
               ],
             },
           ]}
@@ -508,31 +463,31 @@ export const SLIDES = [
   // 9. Tailscale Funnel & CGNAT Bypass
   {
     id: 'tailscale-cgnat',
-    part: 'PART 2 · HOME SERVER & NETWORKING',
+    part: 'Part 2 · Networking',
     speaker: 'Paulo',
     duration: '4:15',
-    title: 'Bypassing CGNAT with Tailscale Funnel',
+    title: 'Reaching the Internet Without Port Forwarding',
     script:
       'Many home connections use Carrier-Grade NAT, or CGNAT, so traditional port forwarding does not work. We solved this with Tailscale: first, an encrypted WireGuard mesh; second, Tailscale Funnel publishes the site to the public internet with automatic DNS and HTTPS—without opening a single router port. Now Earl will show everything working live.',
     render: () => (
       <div className="slide-grid-2 align-center">
         <div className="slide-col">
           <motion.span className="eyebrow" {...fadeUp(0.05)}>
-            PUBLIC ACCESS WITHOUT PORT FORWARDING
+            06 — SOLVING HOME INTERNET
           </motion.span>
           <motion.h2 className="slide-h2" {...fadeUp(0.1)}>
-            Encrypted <span className="text-crimson">Tailscale Funnel</span> through ISP CGNAT
+            Public HTTPS through <span className="text-crimson">Tailscale Funnel.</span>
           </motion.h2>
 
           <div className="tunnel-flow">
             {[
-              { icon: Cpu, title: 'Home Laptop (Behind CGNAT)', sub: 'localhost:8080 · No router ports opened' },
-              { icon: ShieldCheck, title: 'Outbound WireGuard Tunnel', sub: 'Tailscale IP 100.108.23.29 · Encrypted' },
-              { icon: Globe, title: 'Public HTTPS Endpoint', sub: 'https://laptop-4guejiuv.tail2bfb41.ts.net/' },
+              { icon: Cpu, title: 'Home Laptop', sub: 'Behind ISP CGNAT — zero router ports opened' },
+              { icon: ShieldCheck, title: 'Encrypted Tunnel', sub: 'Private WireGuard mesh (100.108.23.29)' },
+              { icon: Globe, title: 'Public HTTPS Link', sub: 'Automatic DNS & TLS certificate' },
             ].map((node, idx) => {
               const Icon = node.icon;
               return (
-                <motion.div key={node.title} className="tunnel-node" {...fadeUp(0.16 + idx * 0.1)}>
+                <TiltCard3D key={node.title} className="tunnel-node" delay={0.14 + idx * 0.08} intensity={6}>
                   <div className="tunnel-icon">
                     <Icon size={16} />
                   </div>
@@ -540,13 +495,10 @@ export const SLIDES = [
                     <strong>{node.title}</strong>
                     <span>{node.sub}</span>
                   </div>
-                </motion.div>
+                </TiltCard3D>
               );
             })}
           </div>
-          <p className="subtle-footnote">
-            Optional Cloudflare Zero Trust Tunnel (<code>--profile tunnel</code>) is also pre-wired for custom domains.
-          </p>
         </div>
 
         <AnimatedTerminal
@@ -573,13 +525,13 @@ export const SLIDES = [
     ),
   },
 
-  // 10. LIVE EMBEDDED DEMO (Part 3 - Earl) — Auto-opens the live app!
+  // 10. LIVE EMBEDDED DEMO (Part 3 - Earl)
   {
     id: 'live-demo',
-    part: 'PART 3 · LIVE CLOUD DEMO',
+    part: 'Part 3 · Live Demo',
     speaker: 'Earl',
     duration: '5:00',
-    title: 'Live System Demo (Auto-Embedded)',
+    title: 'Live System Demo',
     script:
       'To prove this is truly public, we open https://laptop-4guejiuv.tail2bfb41.ts.net right here—served live over HTTPS from our home laptop. Enter a student name, select college, program, and semester, input grades (1.00, 1.25, 1.50), click Show Computation, Calculate My GWA, and Save to Cloud DB.',
     render: () => (
@@ -592,19 +544,19 @@ export const SLIDES = [
   // 11. LIVE /api/health Telemetry
   {
     id: 'live-health',
-    part: 'PART 3 · LIVE CLOUD DEMO',
+    part: 'Part 3 · Live Demo',
     speaker: 'Earl',
     duration: '5:45',
-    title: 'Live /api/health Endpoint',
+    title: 'Live System Health',
     script:
       'This is the live /api/health endpoint. It confirms that the Express backend is running, PostgreSQL is connected, and reports the exact number of colleges, programs, subjects, and saved GWA records in real time.',
     render: () => (
       <div className="slide-single-wide">
         <div className="slide-header-inline">
           <div>
-            <span className="eyebrow">REAL-TIME BACKEND TELEMETRY</span>
+            <span className="eyebrow">07 — LIVE STATUS</span>
             <h2 className="slide-h2">
-              Live probe of <span className="text-crimson">/api/health</span>
+              Real-time check of <span className="text-crimson">/api/health</span>
             </h2>
           </div>
           <a
@@ -622,35 +574,34 @@ export const SLIDES = [
     ),
   },
 
-  // 12. Persistence Test (docker compose restart db backend)
+  // 12. Persistence Test
   {
     id: 'persistence-test',
-    part: 'PART 3 · LIVE CLOUD DEMO',
+    part: 'Part 3 · Live Demo',
     speaker: 'Earl',
     duration: '6:40',
-    title: 'PostgreSQL Persistence Proof',
+    title: 'Data Persistence Proof',
     script:
       'Does the data really persist? We run docker compose restart db backend. While they restart, remember that the data lives in the Docker volume pgdata, not inside the container. When we refresh the app, the saved GWA record is still there.',
     render: () => (
       <div className="slide-grid-2 align-center">
         <div className="slide-col">
           <motion.span className="eyebrow" {...fadeUp(0.05)}>
-            VOLUME SURVIVAL TEST
+            08 — PERSISTENCE TEST
           </motion.span>
           <motion.h2 className="slide-h2" {...fadeUp(0.1)}>
-            Records survive full container restarts via <span className="text-crimson">pgdata</span>
+            Saved records survive <span className="text-crimson">full restarts.</span>
           </motion.h2>
-          <motion.div className="volume-card" {...fadeUp(0.18)}>
+          <TiltCard3D className="volume-card" delay={0.18} intensity={7}>
             <HardDrive size={20} className="text-crimson" />
             <div>
-              <strong>Docker Named Volume: pgdata</strong>
+              <strong>Protected in Docker Volume: pgdata</strong>
               <p>
-                Mounted at <code>/var/lib/postgresql/data</code>. Stopping or restarting{' '}
-                <code>grado-db</code> and <code>grado-backend</code> leaves every saved student GWA
-                record intact.
+                Even when we restart both the database and API containers, every student&apos;s GWA
+                record stays right where it belongs.
               </p>
             </div>
-          </motion.div>
+          </TiltCard3D>
         </div>
 
         <AnimatedTerminal
@@ -660,16 +611,16 @@ export const SLIDES = [
               command: 'docker compose restart db backend',
               output: [
                 { text: '[+] Restarting 2/2', tone: 'dim' },
-                { text: ' ✔ Container grado-db       Started   (0.8s)', tone: 'success' },
-                { text: ' ✔ Container grado-backend  Started   (1.1s)', tone: 'success' },
+                { text: ' ✔ Container grado-db       Started (0.8s)', tone: 'success' },
+                { text: ' ✔ Container grado-backend  Started (1.1s)', tone: 'success' },
               ],
             },
             {
               prompt: 'PS C:\\Project_USeP_Grado>',
               command: 'Invoke-RestMethod "https://laptop-4guejiuv.tail2bfb41.ts.net/api/records"',
               output: [
-                { text: 'records : {@{id=1; student_name="Earl Josh Delgado"; gwa=1.2500; honor_status="University Scholar"}}', tone: 'info' },
-                { text: 'Persistence verified: record survived DB & API restart.', tone: 'success' },
+                { text: 'student_name: Earl Josh Delgado | gwa: 1.2500 | University Scholar', tone: 'info' },
+                { text: 'Persistence verified: record survived restart.', tone: 'success' },
               ],
             },
           ]}
@@ -681,21 +632,23 @@ export const SLIDES = [
   // 13. Automated Verification Script
   {
     id: 'verify-script',
-    part: 'PART 3 · LIVE CLOUD DEMO',
+    part: 'Part 3 · Live Demo',
     speaker: 'Earl',
     duration: '7:20',
-    title: 'End-to-End Verification Script',
+    title: 'Automated Verification',
     script:
       'Finally, we run our verification script against the public link. It automatically checks Docker containers, tests GET /api/health, GET /api/colleges, and runs a full POST -> GET -> DELETE cycle against PostgreSQL. All checks passed.',
     render: () => (
       <div className="slide-single-wide">
         <div className="slide-header-inline">
           <div>
-            <span className="eyebrow">AUTOMATED SMOKE TEST</span>
-            <h2 className="slide-h2">One-command public HTTPS verification</h2>
+            <span className="eyebrow">09 — FINAL VERIFICATION</span>
+            <h2 className="slide-h2">
+              One command tests the <span className="text-crimson">entire system.</span>
+            </h2>
           </div>
           <span className="status-chip ok">
-            <CheckCircle2 size={13} /> 4 / 4 Checks Passed
+            <CheckCircle2 size={13} /> All Checks Passed
           </span>
         </div>
 
@@ -705,12 +658,11 @@ export const SLIDES = [
               prompt: 'PS C:\\Project_USeP_Grado>',
               command: '.\\scripts\\verify-deployment.ps1 -BaseUrl "https://laptop-4guejiuv.tail2bfb41.ts.net"',
               output: [
-                { text: '=== Verifying Grado ni Yano Deployment at https://laptop-4guejiuv.tail2bfb41.ts.net ===', tone: 'accent' },
-                { text: '1. Checking Docker containers...   [grado-db: healthy, grado-backend: healthy, grado-frontend: Up, grado-proxy: Up]', tone: 'info' },
-                { text: '2. Testing GET /api/health ...     status: ok | database: connected | subjects: 1475', tone: 'success' },
-                { text: '3. Testing GET /api/colleges ...   Colleges returned: 11', tone: 'success' },
-                { text: '4. Testing POST -> GET -> DELETE /api/records (PostgreSQL persistence)...', tone: 'info' },
-                { text: '   Created record ID: 8 -> Fetched matching records: 1 -> Cleaned up test record ID: 8', tone: 'default' },
+                { text: '=== Verifying Grado ni Yano Deployment ===', tone: 'accent' },
+                { text: '1. Docker containers ...   4 / 4 running (db & backend healthy)', tone: 'info' },
+                { text: '2. GET /api/health ...     status: ok | database: connected', tone: 'success' },
+                { text: '3. GET /api/colleges ...   11 colleges returned', tone: 'success' },
+                { text: '4. POST -> GET -> DELETE   PostgreSQL round-trip verified', tone: 'default' },
                 { text: 'All deployment checks PASSED!', tone: 'success' },
               ],
             },
@@ -723,41 +675,47 @@ export const SLIDES = [
   // 14. Summary & Closing
   {
     id: 'closing',
-    part: 'CLOSING · SUMMARY',
-    speaker: 'Earl / Group 11',
+    part: 'Closing',
+    speaker: 'Earl · Group 11',
     duration: '8:00',
-    title: 'Thank You for Watching',
+    title: 'Thank You',
     script:
       'To summarize, Grado ni Yano shows how containers, a reverse proxy, network isolation, tunneling, DNS, HTTPS, and persistent storage work together in a home-hosted cloud system. It started as a simple calculator, and now it is a real, deployed, three-tier application that any USeP student can use from anywhere. Thank you for watching.',
     render: () => (
       <div className="slide-hero">
+        <motion.div
+          className="hero-ring-3d"
+          animate={{ rotateX: [62, 68, 62], rotateZ: [360, 0] }}
+          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+          aria-hidden="true"
+        />
         <motion.span className="eyebrow" {...fadeUp(0.05)}>
-          ICE 415 · CLOUD COMPUTING SUMMARY
+          ICE 415 · CLOUD COMPUTING
         </motion.span>
         <motion.h2 className="hero-title closing-title" {...fadeUp(0.1)}>
-          From Simple Calculator to <span className="text-crimson">Real Cloud System</span>
+          Simple to use. <span className="text-crimson">Cloud-ready underneath.</span>
         </motion.h2>
 
-        <motion.div className="pillar-grid" {...fadeUp(0.2)}>
+        <div className="pillar-grid">
           {[
-            { icon: Layers, label: 'Docker Containers' },
-            { icon: Server, label: 'Nginx Reverse Proxy' },
-            { icon: ShieldCheck, label: 'Network Isolation' },
-            { icon: Network, label: 'Tailscale Tunneling' },
-            { icon: Globe, label: 'MagicDNS & HTTPS' },
-            { icon: HardDrive, label: 'Persistent Storage' },
-          ].map((item) => {
+            { icon: Layers, label: 'Containers' },
+            { icon: Server, label: 'Reverse Proxy' },
+            { icon: ShieldCheck, label: 'Isolation' },
+            { icon: Network, label: 'Tunneling' },
+            { icon: Globe, label: 'DNS & HTTPS' },
+            { icon: HardDrive, label: 'Persistence' },
+          ].map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div key={item.label} className="pillar-chip">
+              <TiltCard3D key={item.label} className="pillar-chip" delay={0.16 + idx * 0.05} intensity={8}>
                 <Icon size={15} className="text-crimson" />
                 <span>{item.label}</span>
-              </div>
+              </TiltCard3D>
             );
           })}
-        </motion.div>
+        </div>
 
-        <motion.div className="closing-links" {...fadeUp(0.3)}>
+        <motion.div className="closing-links" {...fadeUp(0.34)}>
           <a href={LIVE_SYSTEM_URL} target="_blank" rel="noreferrer" className="closing-link primary">
             <Globe size={15} />
             <span>{LIVE_SYSTEM_URL}</span>
@@ -769,11 +727,11 @@ export const SLIDES = [
             className="closing-link"
           >
             <GitBranch size={15} />
-            <span>github.com/Peeeweee/Project_Grado_ni_Yano</span>
+            <span>Project_Grado_ni_Yano</span>
           </a>
         </motion.div>
 
-        <motion.p className="closing-thanks" {...fadeUp(0.38)}>
+        <motion.p className="closing-thanks" {...fadeUp(0.42)}>
           Thank you for watching — Kent Paulo Delgado · John Renan Labay · Earl Josh Delgado
         </motion.p>
       </div>

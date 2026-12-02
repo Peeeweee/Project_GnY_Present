@@ -7,38 +7,87 @@ import {
   Grid,
   Maximize2,
   Minimize2,
+  Box,
   X,
 } from 'lucide-react';
 import { SLIDES } from './slides/slidesData';
 
-const slideVariants = {
-  enter: (direction) => ({
-    opacity: 0,
-    x: direction > 0 ? 90 : -90,
-    rotateY: direction > 0 ? 12 : -12,
-    scale: 0.96,
-  }),
-  center: {
-    opacity: 1,
-    x: 0,
-    rotateY: 0,
-    scale: 1,
-    transition: {
-      duration: 0.45,
-      ease: [0.22, 1, 0.36, 1],
+const TRANSITION_PRESETS = {
+  cube: {
+    label: '3D Cube',
+    enter: (dir) => ({
+      opacity: 0,
+      x: dir > 0 ? 180 : -180,
+      rotateY: dir > 0 ? 38 : -38,
+      scale: 0.88,
+    }),
+    center: {
+      opacity: 1,
+      x: 0,
+      rotateY: 0,
+      rotateX: 0,
+      scale: 1,
+      transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
     },
+    exit: (dir) => ({
+      opacity: 0,
+      x: dir > 0 ? -180 : 180,
+      rotateY: dir > 0 ? -38 : 38,
+      scale: 0.88,
+      transition: { duration: 0.36, ease: [0.4, 0, 1, 1] },
+    }),
   },
-  exit: (direction) => ({
-    opacity: 0,
-    x: direction > 0 ? -90 : 90,
-    rotateY: direction > 0 ? -12 : 12,
-    scale: 0.96,
-    transition: {
-      duration: 0.32,
-      ease: [0.4, 0, 1, 1],
+  depth: {
+    label: '3D Flip',
+    enter: (dir) => ({
+      opacity: 0,
+      y: dir > 0 ? 70 : -70,
+      rotateX: dir > 0 ? -20 : 20,
+      scale: 0.9,
+    }),
+    center: {
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+      rotateY: 0,
+      scale: 1,
+      transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
     },
-  }),
+    exit: (dir) => ({
+      opacity: 0,
+      y: dir > 0 ? -70 : 70,
+      rotateX: dir > 0 ? 20 : -20,
+      scale: 0.9,
+      transition: { duration: 0.34, ease: [0.4, 0, 1, 1] },
+    }),
+  },
+  glide: {
+    label: '3D Glide',
+    enter: (dir) => ({
+      opacity: 0,
+      x: dir > 0 ? 110 : -110,
+      rotateY: dir > 0 ? 14 : -14,
+      scale: 0.96,
+    }),
+    center: {
+      opacity: 1,
+      x: 0,
+      rotateY: 0,
+      rotateX: 0,
+      scale: 1,
+      transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    },
+    exit: (dir) => ({
+      opacity: 0,
+      x: dir > 0 ? -110 : 110,
+      rotateY: dir > 0 ? -14 : 14,
+      scale: 0.96,
+      transition: { duration: 0.3, ease: [0.4, 0, 1, 1] },
+    }),
+  },
 };
+
+const PRESET_ORDER = ['cube', 'depth', 'glide'];
 
 export default function App() {
   const [index, setIndex] = useState(0);
@@ -46,9 +95,11 @@ export default function App() {
   const [showNotes, setShowNotes] = useState(false);
   const [showOverview, setShowOverview] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [transitionMode, setTransitionMode] = useState('cube');
 
   const total = SLIDES.length;
   const current = SLIDES[index];
+  const activeVariants = TRANSITION_PRESETS[transitionMode];
 
   const goTo = useCallback(
     (nextIdx) => {
@@ -61,6 +112,13 @@ export default function App() {
 
   const next = useCallback(() => goTo(index + 1), [goTo, index]);
   const prev = useCallback(() => goTo(index - 1), [goTo, index]);
+
+  const cycleTransition = () => {
+    setTransitionMode((curr) => {
+      const i = PRESET_ORDER.indexOf(curr);
+      return PRESET_ORDER[(i + 1) % PRESET_ORDER.length];
+    });
+  };
 
   const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
@@ -105,21 +163,21 @@ export default function App() {
 
   return (
     <div className="deck-shell">
-      {/* Subtle 3D perspective background */}
-      <div className="bg-grid" aria-hidden="true" />
-      <div className="bg-glow" aria-hidden="true" />
+      {/* Minimalist Swiss 3D Atmosphere */}
+      <div className="bg-mist" aria-hidden="true" />
+      <div className="bg-swiss-grid" aria-hidden="true" />
 
-      {/* Top Presenter HUD */}
+      {/* Minimalist Top Bar */}
       <header className="deck-topbar">
         <div className="topbar-left">
-          <span className="brand-dot" />
-          <span className="brand-name">GRADO NI YANO</span>
+          <span className="brand-mark" />
+          <span className="brand-name">Grado ni Yano</span>
           <span className="topbar-sep">/</span>
           <span className="part-tag">{current.part}</span>
         </div>
 
         <div className="topbar-right">
-          <span className="speaker-pill">Speaker: {current.speaker}</span>
+          <span className="speaker-pill">{current.speaker}</span>
           <span className="slide-counter">
             {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
           </span>
@@ -132,7 +190,7 @@ export default function App() {
           <motion.section
             key={current.id}
             custom={direction}
-            variants={slideVariants}
+            variants={activeVariants}
             initial="enter"
             animate="center"
             exit="exit"
@@ -143,18 +201,18 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Speaker Notes Drawer (N) */}
+      {/* Speaker Script Drawer (N) */}
       <AnimatePresence>
         {showNotes && (
           <motion.aside
             className="notes-drawer"
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 24 }}
+            exit={{ opacity: 0, y: 20 }}
           >
             <div className="notes-head">
               <span>
-                SCRIPT NOTES · {current.speaker.toUpperCase()} ({current.duration})
+                SPEAKER SCRIPT · {current.speaker.toUpperCase()} ({current.duration})
               </span>
               <button type="button" className="icon-btn" onClick={() => setShowNotes(false)}>
                 <X size={15} />
@@ -165,13 +223,13 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Bottom Controls & Progress */}
+      {/* Minimalist Bottom Controls */}
       <footer className="deck-footer">
         <div className="progress-track">
           <motion.div
             className="progress-fill"
             animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           />
         </div>
 
@@ -184,7 +242,7 @@ export default function App() {
               title="Toggle Speaker Script (N)"
             >
               <FileText size={14} />
-              <span>Script (N)</span>
+              <span>Script</span>
             </button>
             <button
               type="button"
@@ -193,7 +251,16 @@ export default function App() {
               title="Slide Overview (O)"
             >
               <Grid size={14} />
-              <span>Slides (O)</span>
+              <span>Overview</span>
+            </button>
+            <button
+              type="button"
+              className="hud-btn"
+              onClick={cycleTransition}
+              title="Switch 3D Transition Style"
+            >
+              <Box size={14} />
+              <span>{TRANSITION_PRESETS[transitionMode].label}</span>
             </button>
             <button
               type="button"
@@ -240,13 +307,13 @@ export default function App() {
           >
             <motion.div
               className="overview-modal"
-              initial={{ scale: 0.95, opacity: 0 }}
+              initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
+              exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="overview-head">
-                <h3>Slide Overview ({total} slides)</h3>
+                <h3>All Slides ({total})</h3>
                 <button type="button" className="icon-btn" onClick={() => setShowOverview(false)}>
                   <X size={16} />
                 </button>
