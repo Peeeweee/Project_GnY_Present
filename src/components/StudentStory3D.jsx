@@ -380,7 +380,7 @@ export function ClosingStudent3D() {
           transition={{ delay: 0.25 }}
         >
           <span className="speech-who">USePian</span>
-          <p>&quot;Thank you for watching! Try Grado ni Yano anytime, anywhere.&quot;</p>
+          <p>&quot;Try Grado ni Yano anytime, anywhere.&quot;</p>
         </motion.div>
         <StudentAvatar3D mood="waving" size={146} />
       </div>
