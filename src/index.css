@@ -1538,7 +1538,8 @@ body,
   overflow: hidden;
 }
 
-.hero-logo-3d img {
+.hero-logo-3d img,
+.hero-logo-3d svg {
   width: 100%;
   height: 100%;
   display: block;

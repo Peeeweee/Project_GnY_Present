@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { SLIDES } from './slides/slidesData';
+import GradoLogo from './components/GradoLogo';
 
 const TRANSITION_PRESETS = {
   cube: {
@@ -171,7 +172,7 @@ export default function App() {
       <header className="deck-topbar">
         <div className="topbar-inner">
           <div className="topbar-left">
-            <img src="./logo.svg" alt="Grado ni Yano" className="topbar-logo" />
+            <GradoLogo className="topbar-logo" />
             <div className="topbar-brand-text">
               <span className="brand-name">
                 Grado ni <span className="text-crimson">Yano</span>

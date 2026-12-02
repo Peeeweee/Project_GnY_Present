@@ -22,6 +22,7 @@ import CodeWindow from '../components/CodeWindow';
 import AnimatedTerminal from '../components/AnimatedTerminal';
 import { LiveDemoFrame, LiveHealthMonitor, LIVE_SYSTEM_URL } from '../components/LiveDemoFrame';
 import { StudentStoryScene, ClosingStudent3D } from '../components/StudentStory3D';
+import GradoLogo from '../components/GradoLogo';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -57,7 +58,7 @@ export const SLIDES = [
             y: { duration: 3.6, repeat: Infinity, ease: 'easeInOut' },
           }}
         >
-          <img src="./logo.svg" alt="Grado ni Yano Logo" />
+          <GradoLogo />
         </motion.div>
 
         <motion.div className="hero-pill" {...fadeUp(0.08)}>

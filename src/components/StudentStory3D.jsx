@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Pause, Play, MousePointer2, CheckCircle2, HelpCircle, Calculator } from 'lucide-react';
+import GradoLogo from './GradoLogo';
 
 /**
  * 3D Clay-Shaded USeP Student Character SVG
@@ -340,7 +341,7 @@ export function StudentStoryScene() {
                     transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
                   >
                     <div className="solved-head">
-                      <img src="./logo.svg" alt="Grado ni Yano" className="solved-logo" />
+                      <GradoLogo className="solved-logo" />
                       <div>
                         <strong>Grado ni Yano</strong>
                         <span>All 4 USeP Campuses</span>
@@ -389,7 +390,7 @@ export function ClosingStudent3D() {
         animate={{ y: [0, -8, 0], rotateY: [-10, -4, -10], rotateX: [6, 2, 6] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <img src="./logo.svg" alt="Grado ni Yano" className="closing-card-logo" />
+        <GradoLogo className="closing-card-logo" />
         <div className="closing-card-gwa">1.2500</div>
         <div className="closing-card-pill">UNIVERSITY SCHOLAR</div>
       </motion.div>
