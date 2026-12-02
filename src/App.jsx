@@ -162,57 +162,76 @@ export default function App() {
 
   const progress = ((index + 1) / total) * 100;
   const isBlack = Boolean(current.isBlackScreen);
+  const displaySlide = isBlack ? SLIDES[1] : current;
 
   return (
-    <div
-      className={`deck-shell ${isBlack ? 'is-black-screen' : ''}`}
-      onClick={isBlack ? next : undefined}
-    >
+    <div className="deck-shell">
+      {/* Cinematic Black Curtain Overlay (Slide 1 -> Smooth Fade-In Reveal to Slide 2) */}
+      <AnimatePresence>
+        {isBlack && (
+          <motion.div
+            key="cinema-black-curtain"
+            className="cinema-curtain"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 1 }}
+            exit={{
+              opacity: 0,
+              scale: 1.04,
+              transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
+            }}
+            onClick={next}
+            aria-label="Standby black screen — click or press Space to begin"
+          />
+        )}
+      </AnimatePresence>
+
       {/* Minimalist Swiss 3D Atmosphere */}
-      {!isBlack && <div className="bg-mist" aria-hidden="true" />}
-      {!isBlack && <div className="bg-swiss-grid" aria-hidden="true" />}
+      <div className="bg-mist" aria-hidden="true" />
+      <div className="bg-swiss-grid" aria-hidden="true" />
 
       {/* Redesigned Floating Minimalist Header */}
-      {!isBlack && (
-        <header className="deck-topbar">
-          <div className="topbar-inner">
-            <div className="topbar-left">
-              <GradoLogo className="topbar-logo" />
-              <div className="topbar-brand-text">
-                <span className="brand-name">
-                  Grado ni <span className="text-crimson">Yano</span>
-                </span>
-                <span className="part-tag">{current.part}</span>
-              </div>
-            </div>
-
-            <div className="topbar-right">
-              <div className="topbar-capsule">
-                <span className="live-pulse-dot" />
-                <span className="speaker-label">{current.speaker}</span>
-                <span className="capsule-div" />
-                <span className="slide-counter">
-                  {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-                </span>
-              </div>
+      <motion.header
+        className="deck-topbar"
+        animate={{ opacity: isBlack ? 0 : 1, y: isBlack ? -14 : 0 }}
+        transition={{ duration: 0.55, delay: isBlack ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="topbar-inner">
+          <div className="topbar-left">
+            <GradoLogo className="topbar-logo" />
+            <div className="topbar-brand-text">
+              <span className="brand-name">
+                Grado ni <span className="text-crimson">Yano</span>
+              </span>
+              <span className="part-tag">{displaySlide.part}</span>
             </div>
           </div>
-        </header>
-      )}
+
+          <div className="topbar-right">
+            <div className="topbar-capsule">
+              <span className="live-pulse-dot" />
+              <span className="speaker-label">{displaySlide.speaker}</span>
+              <span className="capsule-div" />
+              <span className="slide-counter">
+                {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              </span>
+            </div>
+          </div>
+        </div>
+      </motion.header>
 
       {/* Main 3D Perspective Stage */}
       <main className="deck-stage">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.section
-            key={current.id}
+            key={displaySlide.id}
             custom={direction}
             variants={activeVariants}
-            initial="enter"
+            initial={index === 1 ? { opacity: 0, scale: 0.96 } : 'enter'}
             animate="center"
             exit="exit"
             className="slide-frame"
           >
-            {current.render()}
+            {displaySlide.render()}
           </motion.section>
         </AnimatePresence>
       </main>
@@ -239,9 +258,12 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Redesigned Floating Glass Dock Footer (hidden on black curtain) */}
-      {!isBlack && (
-        <footer className="deck-footer">
+      {/* Redesigned Floating Glass Dock Footer (fades in smoothly after black curtain) */}
+      <motion.footer
+        className="deck-footer"
+        animate={{ opacity: isBlack ? 0 : 1, y: isBlack ? 18 : 0 }}
+        transition={{ duration: 0.55, delay: isBlack ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+      >
         <div className="dock-shell">
           <div className="dock-progress">
             <motion.div
@@ -312,8 +334,7 @@ export default function App() {
             </div>
           </div>
         </div>
-      </footer>
-      )}
+      </motion.footer>
 
       {/* Slide Overview Modal (O) */}
       <AnimatePresence>

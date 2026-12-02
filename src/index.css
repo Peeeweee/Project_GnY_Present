@@ -2009,16 +2009,13 @@ body,
   border-radius: 999px;
 }
 
-/* Pure Black Intro Screen (Slide 1) */
-.deck-shell.is-black-screen {
+/* Cinematic Black Intro Curtain Overlay (Slide 1 -> Smooth Fade-In Reveal) */
+.cinema-curtain {
+  position: fixed;
+  inset: 0;
   background: #000000;
+  z-index: 50;
   cursor: pointer;
-}
-
-.black-curtain-stage {
-  width: 100%;
-  height: 100%;
-  background: #000000;
 }
 
 /* Editorial Asymmetric Title Slide + 3D Product Showcase (Slide 2) */
