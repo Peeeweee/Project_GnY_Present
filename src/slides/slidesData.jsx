@@ -532,6 +532,7 @@ export const SLIDES = [
     speaker: 'Earl',
     duration: '5:00',
     title: 'Live System Demo',
+    fullBleed: true,
     script:
       'To prove this is truly public, we open https://laptop-4guejiuv.tail2bfb41.ts.net right here—served live over HTTPS from our home laptop. Enter a student name, select college, program, and semester, input grades (1.00, 1.25, 1.50), click Show Computation, Calculate My GWA, and Save to Cloud DB.',
     render: () => (

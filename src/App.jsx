@@ -185,7 +185,7 @@ export default function App() {
       </header>
 
       {/* Main 3D Perspective Stage */}
-      <main className="deck-stage">
+      <main className={`deck-stage ${current.fullBleed ? 'is-fullbleed' : ''}`}>
         <AnimatePresence mode="wait" custom={direction}>
           <motion.section
             key={current.id}
@@ -194,7 +194,7 @@ export default function App() {
             initial="enter"
             animate="center"
             exit="exit"
-            className="slide-frame"
+            className={`slide-frame ${current.fullBleed ? 'is-fullbleed' : ''}`}
           >
             {current.render()}
           </motion.section>
