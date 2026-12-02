@@ -21,6 +21,7 @@ import TiltCard3D from '../components/TiltCard3D';
 import CodeWindow from '../components/CodeWindow';
 import AnimatedTerminal from '../components/AnimatedTerminal';
 import { LiveDemoFrame, LiveHealthMonitor, LIVE_SYSTEM_URL } from '../components/LiveDemoFrame';
+import { StudentStoryScene, ClosingStudent3D } from '../components/StudentStory3D';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -46,7 +47,20 @@ export const SLIDES = [
           transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
           aria-hidden="true"
         />
-        <motion.div className="hero-pill" {...fadeUp(0.05)}>
+        <motion.div
+          className="hero-logo-3d"
+          initial={{ opacity: 0, scale: 0.8, rotateY: -20 }}
+          animate={{ opacity: 1, scale: 1, rotateY: 0, y: [0, -6, 0] }}
+          transition={{
+            opacity: { duration: 0.5 },
+            scale: { duration: 0.5 },
+            y: { duration: 3.6, repeat: Infinity, ease: 'easeInOut' },
+          }}
+        >
+          <img src="./logo.svg" alt="Grado ni Yano Logo" />
+        </motion.div>
+
+        <motion.div className="hero-pill" {...fadeUp(0.08)}>
           <span>ICE 415 · Cloud Computing · Final Project</span>
         </motion.div>
 
@@ -94,46 +108,34 @@ export const SLIDES = [
     script:
       'Every semester, USeP students compute their General Weighted Average by hand. They multiply grades by units, add everything up, and hope they did not make a mistake. Our solution applies the official USeP grading rules, checks Dean’s List eligibility, and covers all four campuses: Obrero, Mintal, Tagum-Mabini, and Malabog.',
     render: () => (
-      <div className="slide-grid-2 align-center">
+      <div className="slide-story-layout">
         <div className="slide-col">
           <motion.span className="eyebrow" {...fadeUp(0.05)}>
-            01 — THE PROBLEM
+            01 — THE STUDENT EXPERIENCE
           </motion.span>
           <motion.h2 className="slide-h2" {...fadeUp(0.1)}>
             No more manual <span className="text-crimson">GWA guesswork.</span>
           </motion.h2>
-          <div className="compare-cards">
-            <TiltCard3D className="info-card" delay={0.18}>
-              <div className="info-card-label">Before · By Hand</div>
-              <p>
-                Students multiply grades by units manually—one small slip can miscalculate their
-                Dean&apos;s List standing.
-              </p>
-            </TiltCard3D>
-            <TiltCard3D className="info-card crimson-card" delay={0.26}>
-              <div className="info-card-label crimson">Now · Grado ni Yano</div>
-              <p>
-                Official USeP grading rules, instant Dean&apos;s List checks, and cloud-saved
-                records across every campus.
-              </p>
-            </TiltCard3D>
+          <motion.p className="story-lead" {...fadeUp(0.16)}>
+            Watch how USeP students go from manual calculations and raw portal grades to instant,
+            cloud-saved Dean&apos;s List results.
+          </motion.p>
+          <div className="mini-stat-row">
+            {[
+              { num: '4', label: 'Campuses' },
+              { num: '11', label: 'Colleges' },
+              { num: '71', label: 'Programs' },
+              { num: '1,475', label: 'Subjects' },
+            ].map((item, idx) => (
+              <TiltCard3D key={item.label} className="mini-stat-pill" delay={0.2 + idx * 0.06}>
+                <strong>{item.num}</strong>
+                <span>{item.label}</span>
+              </TiltCard3D>
+            ))}
           </div>
         </div>
 
-        <div className="stat-grid-2x2">
-          {[
-            { num: '4', label: 'Campuses', sub: 'Obrero, Mintal, Tagum & Malabog' },
-            { num: '11', label: 'Colleges', sub: 'Academic units ready to pick' },
-            { num: '71', label: 'Programs', sub: 'Official degree offerings' },
-            { num: '1,475', label: 'Subjects', sub: 'Verified USeP unit counts' },
-          ].map((item, idx) => (
-            <TiltCard3D key={item.label} className="stat-tile" delay={0.16 + idx * 0.08}>
-              <div className="stat-num">{item.num}</div>
-              <div className="stat-label">{item.label}</div>
-              <div className="stat-sub">{item.sub}</div>
-            </TiltCard3D>
-          ))}
-        </div>
+        <StudentStoryScene />
       </div>
     ),
   },
@@ -682,58 +684,56 @@ export const SLIDES = [
     script:
       'To summarize, Grado ni Yano shows how containers, a reverse proxy, network isolation, tunneling, DNS, HTTPS, and persistent storage work together in a home-hosted cloud system. It started as a simple calculator, and now it is a real, deployed, three-tier application that any USeP student can use from anywhere. Thank you for watching.',
     render: () => (
-      <div className="slide-hero">
-        <motion.div
-          className="hero-ring-3d"
-          animate={{ rotateX: [62, 68, 62], rotateZ: [360, 0] }}
-          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-          aria-hidden="true"
-        />
-        <motion.span className="eyebrow" {...fadeUp(0.05)}>
-          ICE 415 · CLOUD COMPUTING
-        </motion.span>
-        <motion.h2 className="hero-title closing-title" {...fadeUp(0.1)}>
-          Simple to use. <span className="text-crimson">Cloud-ready underneath.</span>
-        </motion.h2>
+      <div className="slide-grid-2 align-center">
+        <div className="slide-col">
+          <motion.span className="eyebrow" {...fadeUp(0.05)}>
+            ICE 415 · CLOUD COMPUTING
+          </motion.span>
+          <motion.h2 className="slide-h2 closing-h2" {...fadeUp(0.1)}>
+            Simple to use. <span className="text-crimson">Cloud-ready underneath.</span>
+          </motion.h2>
 
-        <div className="pillar-grid">
-          {[
-            { icon: Layers, label: 'Containers' },
-            { icon: Server, label: 'Reverse Proxy' },
-            { icon: ShieldCheck, label: 'Isolation' },
-            { icon: Network, label: 'Tunneling' },
-            { icon: Globe, label: 'DNS & HTTPS' },
-            { icon: HardDrive, label: 'Persistence' },
-          ].map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <TiltCard3D key={item.label} className="pillar-chip" delay={0.16 + idx * 0.05} intensity={8}>
-                <Icon size={15} className="text-crimson" />
-                <span>{item.label}</span>
-              </TiltCard3D>
-            );
-          })}
+          <div className="pillar-grid compact-pillars">
+            {[
+              { icon: Layers, label: 'Containers' },
+              { icon: Server, label: 'Reverse Proxy' },
+              { icon: ShieldCheck, label: 'Isolation' },
+              { icon: Network, label: 'Tunneling' },
+              { icon: Globe, label: 'DNS & HTTPS' },
+              { icon: HardDrive, label: 'Persistence' },
+            ].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <TiltCard3D key={item.label} className="pillar-chip" delay={0.16 + idx * 0.05} intensity={8}>
+                  <Icon size={15} className="text-crimson" />
+                  <span>{item.label}</span>
+                </TiltCard3D>
+              );
+            })}
+          </div>
+
+          <motion.div className="closing-links left-align" {...fadeUp(0.32)}>
+            <a href={LIVE_SYSTEM_URL} target="_blank" rel="noreferrer" className="closing-link primary">
+              <Globe size={15} />
+              <span>{LIVE_SYSTEM_URL}</span>
+            </a>
+            <a
+              href="https://github.com/Peeeweee/Project_Grado_ni_Yano"
+              target="_blank"
+              rel="noreferrer"
+              className="closing-link"
+            >
+              <GitBranch size={15} />
+              <span>Project_Grado_ni_Yano</span>
+            </a>
+          </motion.div>
+
+          <motion.p className="closing-thanks" {...fadeUp(0.4)}>
+            Kent Paulo Delgado · John Renan Labay · Earl Josh Delgado
+          </motion.p>
         </div>
 
-        <motion.div className="closing-links" {...fadeUp(0.34)}>
-          <a href={LIVE_SYSTEM_URL} target="_blank" rel="noreferrer" className="closing-link primary">
-            <Globe size={15} />
-            <span>{LIVE_SYSTEM_URL}</span>
-          </a>
-          <a
-            href="https://github.com/Peeeweee/Project_Grado_ni_Yano"
-            target="_blank"
-            rel="noreferrer"
-            className="closing-link"
-          >
-            <GitBranch size={15} />
-            <span>Project_Grado_ni_Yano</span>
-          </a>
-        </motion.div>
-
-        <motion.p className="closing-thanks" {...fadeUp(0.42)}>
-          Thank you for watching — Kent Paulo Delgado · John Renan Labay · Earl Josh Delgado
-        </motion.p>
+        <ClosingStudent3D />
       </div>
     ),
   },

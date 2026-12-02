@@ -167,20 +167,29 @@ export default function App() {
       <div className="bg-mist" aria-hidden="true" />
       <div className="bg-swiss-grid" aria-hidden="true" />
 
-      {/* Minimalist Top Bar */}
+      {/* Redesigned Floating Minimalist Header */}
       <header className="deck-topbar">
-        <div className="topbar-left">
-          <span className="brand-mark" />
-          <span className="brand-name">Grado ni Yano</span>
-          <span className="topbar-sep">/</span>
-          <span className="part-tag">{current.part}</span>
-        </div>
+        <div className="topbar-inner">
+          <div className="topbar-left">
+            <img src="./logo.svg" alt="Grado ni Yano" className="topbar-logo" />
+            <div className="topbar-brand-text">
+              <span className="brand-name">
+                Grado ni <span className="text-crimson">Yano</span>
+              </span>
+              <span className="part-tag">{current.part}</span>
+            </div>
+          </div>
 
-        <div className="topbar-right">
-          <span className="speaker-pill">{current.speaker}</span>
-          <span className="slide-counter">
-            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-          </span>
+          <div className="topbar-right">
+            <div className="topbar-capsule">
+              <span className="live-pulse-dot" />
+              <span className="speaker-label">{current.speaker}</span>
+              <span className="capsule-div" />
+              <span className="slide-counter">
+                {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              </span>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -223,74 +232,76 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Minimalist Bottom Controls */}
+      {/* Redesigned Floating Glass Dock Footer */}
       <footer className="deck-footer">
-        <div className="progress-track">
-          <motion.div
-            className="progress-fill"
-            animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </div>
-
-        <div className="footer-controls">
-          <div className="footer-left">
-            <button
-              type="button"
-              className={`hud-btn ${showNotes ? 'is-active' : ''}`}
-              onClick={() => setShowNotes((v) => !v)}
-              title="Toggle Speaker Script (N)"
-            >
-              <FileText size={14} />
-              <span>Script</span>
-            </button>
-            <button
-              type="button"
-              className={`hud-btn ${showOverview ? 'is-active' : ''}`}
-              onClick={() => setShowOverview((v) => !v)}
-              title="Slide Overview (O)"
-            >
-              <Grid size={14} />
-              <span>Overview</span>
-            </button>
-            <button
-              type="button"
-              className="hud-btn"
-              onClick={cycleTransition}
-              title="Switch 3D Transition Style"
-            >
-              <Box size={14} />
-              <span>{TRANSITION_PRESETS[transitionMode].label}</span>
-            </button>
-            <button
-              type="button"
-              className="hud-btn"
-              onClick={toggleFullscreen}
-              title="Fullscreen (F)"
-            >
-              {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-            </button>
+        <div className="dock-shell">
+          <div className="dock-progress">
+            <motion.div
+              className="progress-fill"
+              animate={{ width: `${progress}%` }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            />
           </div>
 
-          <div className="footer-nav">
-            <button
-              type="button"
-              className="nav-btn"
-              onClick={prev}
-              disabled={index === 0}
-            >
-              <ChevronLeft size={16} />
-              <span>Prev</span>
-            </button>
-            <button
-              type="button"
-              className="nav-btn primary"
-              onClick={next}
-              disabled={index === total - 1}
-            >
-              <span>Next</span>
-              <ChevronRight size={16} />
-            </button>
+          <div className="dock-row">
+            <div className="footer-left">
+              <button
+                type="button"
+                className={`dock-btn ${showNotes ? 'is-active' : ''}`}
+                onClick={() => setShowNotes((v) => !v)}
+                title="Toggle Speaker Script (N)"
+              >
+                <FileText size={14} />
+                <span>Script</span>
+              </button>
+              <button
+                type="button"
+                className={`dock-btn ${showOverview ? 'is-active' : ''}`}
+                onClick={() => setShowOverview((v) => !v)}
+                title="Slide Overview (O)"
+              >
+                <Grid size={14} />
+                <span>Overview</span>
+              </button>
+              <button
+                type="button"
+                className="dock-btn"
+                onClick={cycleTransition}
+                title="Switch 3D Transition Style"
+              >
+                <Box size={14} />
+                <span>{TRANSITION_PRESETS[transitionMode].label}</span>
+              </button>
+              <button
+                type="button"
+                className="dock-btn icon-only"
+                onClick={toggleFullscreen}
+                title="Fullscreen (F)"
+              >
+                {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+              </button>
+            </div>
+
+            <div className="dock-nav-group">
+              <button
+                type="button"
+                className="dock-nav-btn"
+                onClick={prev}
+                disabled={index === 0}
+              >
+                <ChevronLeft size={15} />
+                <span>Prev</span>
+              </button>
+              <button
+                type="button"
+                className="dock-nav-btn primary"
+                onClick={next}
+                disabled={index === total - 1}
+              >
+                <span>Next</span>
+                <ChevronRight size={15} />
+              </button>
+            </div>
           </div>
         </div>
       </footer>
